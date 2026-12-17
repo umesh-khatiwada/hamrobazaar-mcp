@@ -1,0 +1,6 @@
+{
+  "$schema": "https://gofastmcp.com/public/schemas/fastmcp.json/v1.json",
+  "source": {"path": "hamrobazaar_mcp/server.py", "entrypoint": "mcp"},
+  "environment": {"python": ">=3.11", "editable": ["."]},
+  "deployment": {"transport": "stdio"}
+}
