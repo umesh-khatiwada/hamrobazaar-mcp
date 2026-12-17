@@ -1,0 +1,23 @@
+name: Bug report
+description: A tool returns wrong data, errors, or the server won't start
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Which tool, which arguments, and what you got back.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: version
+    attributes:
+      label: hamrobazaar-mcp version / commit
+  - type: input
+    id: client
+    attributes:
+      label: MCP client (Claude Code, Claude Desktop, Cursor, ...)

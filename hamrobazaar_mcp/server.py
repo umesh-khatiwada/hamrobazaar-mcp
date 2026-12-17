@@ -30,6 +30,7 @@ READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotent
 
 # --------------------------------------------------------------------------- HTTP
 
+
 @lifespan
 async def http_lifespan(server):
     async with httpx.AsyncClient(
@@ -55,6 +56,7 @@ async def _get_html(ctx: Context, path: str) -> BeautifulSoup:
 
 
 # --------------------------------------------------------------------------- parsing
+
 
 def _json_ld(soup: BeautifulSoup) -> list[dict[str, Any]]:
     out = []
@@ -211,7 +213,9 @@ async def _category_path(ctx: Context, category: str) -> str:
 @mcp.tool(annotations=READ_ONLY)
 async def browse_category(
     ctx: Context,
-    category: Annotated[str, Field(description="Category UUID from list_categories, or any hamrobazaar.com/category/... URL (sub-categories)")],
+    category: Annotated[
+        str, Field(description="Category UUID from list_categories, or any hamrobazaar.com/category/... URL (sub-categories)")
+    ],
     keyword: Annotated[str | None, Field(description="Only keep listings whose text contains all these words")] = None,
     min_price: Annotated[int | None, Field(description="Minimum price in NPR", ge=0)] = None,
     max_price: Annotated[int | None, Field(description="Maximum price in NPR", ge=0)] = None,
